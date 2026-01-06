@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Statis Materi Keamanan Komputer</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f4f6fb;
+  color:#333;
+  transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+  background:#121212;
+  color:#eaeaea;
+}
+
+/* HEADER */
+header{
+  background:#2563eb;
+  color:white;
+  padding:22px;
+  text-align:center;
+  position:relative;
+}
+
+header p{
+  font-size:14px;
+  margin-top:8px;
+  opacity:0.9;
+}
+
+/* TOGGLE MODE */
+.toggle{
+  position:absolute;
+  right:15px;
+  top:20px;
+  background:white;
+  color:#2563eb;
+  border:none;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  padding:15px;
+  max-width:900px;
+  margin:auto;
+}
+
+/* CARD */
+.card{
+  background:white;
+  padding:18px;
+  border-radius:10px;
+  margin-bottom:18px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+body.dark .card{
+  background:#1e1e1e;
+}
+
+/* TITLE */
+.card h2{
+  color:#2563eb;
+  margin-bottom:10px;
+}
+
+/* BUTTON */
+.btn{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* DETAIL */
+.detail{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  background:#eef2ff;
+  border-left:5px solid #2563eb;
+  border-radius:6px;
+}
+
+body.dark .detail{
+  background:#2a2f3a;
+}
+
+/* CODE */
+pre{
+  background:#111;
+  color:#0f0;
+  padding:10px;
+  border-radius:6px;
+  overflow:auto;
+  font-size:13px;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+  background:#2563eb;
+  color:white;
+  margin-top:30px;
+}
+
+body.dark .footer{
+  background:#1e1e1e;
+  color:#ccc;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .card h2{font-size:18px;}
+  .toggle{top:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Website Statis Materi Keamanan Komputer</h1>
+  <p>
+    Website ini dibuat sebagai media pembelajaran mandiri untuk memahami
+    dasar-dasar Keamanan Komputer pada sistem informasi.
+  </p>
+  <button class="toggle" onclick="toggleMode()">🌙 / ☀️</button>
+</header>
+
+<div class="container">
+
+<script>
+const materi = [
+["Pengantar Keamanan Komputer",
+"Materi ini membahas konsep dasar keamanan komputer yang menjadi fondasi dalam melindungi sistem informasi.",
+["Pengertian keamanan komputer","Tujuan keamanan informasi","Ancaman keamanan"],
+"Contoh sederhana: penggunaan password yang lemah dapat dengan mudah diretas."],
+
+["Ancaman dan Risiko",
+"Pada pertemuan ini dibahas berbagai ancaman yang sering terjadi serta risiko yang ditimbulkan.",
+["Malware","Phishing","Hacking"],
+"Email palsu yang meminta data pribadi termasuk ancaman phishing."],
+
+["Dasar Kriptografi",
+"Kriptografi digunakan untuk menjaga kerahasiaan data agar tidak mudah dibaca pihak lain.",
+["Enkripsi","Dekripsi","Ciphertext"],
+"Data asli (plaintext) diubah menjadi data terenkripsi (ciphertext)."],
+
+["Enkripsi Simetris",
+"Enkripsi simetris menggunakan satu kunci yang sama untuk proses enkripsi dan dekripsi.",
+["AES","DES","Kunci rahasia"],
+"Satu kunci dipakai oleh pengirim dan penerima."],
+
+["Enkripsi Asimetris",
+"Metode ini menggunakan dua kunci yang berbeda untuk meningkatkan keamanan.",
+["RSA","Public Key","Private Key"],
+"Kunci publik untuk enkripsi, kunci privat untuk dekripsi."],
+
+["Hashing dan Digital Signature",
+"Digunakan untuk menjaga integritas dan keaslian data.",
+["Hash","SHA-256","Tanda tangan digital"],
+"Jika data diubah, nilai hash juga akan berubah."],
+
+["Authentication",
+"Autentikasi bertujuan untuk memastikan identitas pengguna.",
+["Password","OTP","Biometrik"],
+"Login menggunakan OTP melalui SMS."],
+
+["Authorization",
+"Otorisasi mengatur hak akses setelah pengguna berhasil login.",
+["Role","Permission","Hak akses"],
+"Admin memiliki akses lebih luas dibanding user biasa."],
+
+["Keamanan Jaringan",
+"Keamanan jaringan berfokus pada perlindungan lalu lintas data.",
+["Firewall","IDS","IPS"],
+"Firewall memblokir akses yang tidak sah."],
+
+["Keamanan Web",
+"Pertemuan ini membahas ancaman yang sering menyerang aplikasi web.",
+["SQL Injection","XSS","CSRF"],
+"Validasi input dapat mencegah SQL Injection."],
+
+["Malware",
+"Malware merupakan perangkat lunak berbahaya yang merugikan sistem.",
+["Virus","Worm","Trojan"],
+"Virus dapat merusak file sistem."],
+
+["Backup dan Recovery",
+"Backup penting untuk menghindari kehilangan data.",
+["Backup","Restore","Disaster Recovery"],
+"Data dapat dikembalikan setelah kerusakan sistem."],
+
+["Etika dan Hukum",
+"Pembahasan mengenai aspek etika dan hukum dalam dunia IT.",
+["UU ITE","Etika digital","Privasi"],
+"Pelanggaran data dapat dikenakan sanksi hukum."],
+
+["Studi Kasus Keamanan",
+"Analisis kasus nyata untuk memahami penerapan keamanan komputer.",
+["Kebocoran data","Serangan siber","Solusi"],
+"Evaluasi sistem keamanan organisasi."]
+];
+
+document.write(materi.map((m,i)=>`
+<div class="card">
+  <h2>Pertemuan ${i+1}: ${m[0]}</h2>
+  <button class="btn" onclick="toggleDetail(this)">Lihat Materi</button>
+  <div class="detail">
+    <h4>Tujuan Pembelajaran:</h4>
+    <p>${m[1]}</p>
+    <h4>Materi Utama:</h4>
+    <ul>${m[2].map(x=>`<li>${x}</li>`).join("")}</ul>
+    <h4>Contoh:</h4>
+    <pre>${m[3]}</pre>
+  </div>
+</div>`).join(""));
+</script>
+
+<div style="text-align:center;font-size:12px;opacity:0.7;margin-top:20px;">
+  Disusun oleh: <strong>Kurnia Sandy</strong><br>
+  Program Studi Teknik Informatika
+</div>
+
+</div>
+
+<footer class="footer">
+  © 2026 Kurnia Sandy  
+  <br>
+  Website Statis Materi Keamanan Komputer  
+  <br>
+  Dibuat untuk keperluan pembelajaran akademik
+</footer>
+
+<script>
+function toggleDetail(btn){
+  const detail = btn.nextElementSibling;
+  const open = detail.style.display === "block";
+
+  document.querySelectorAll('.detail').forEach(d=>d.style.display="none");
+  document.querySelectorAll('.btn').forEach(b=>b.innerText="Lihat Materi");
+
+  if(!open){
+    detail.style.display="block";
+    btn.innerText="Sembunyikan Materi";
+  }
+}
+
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
